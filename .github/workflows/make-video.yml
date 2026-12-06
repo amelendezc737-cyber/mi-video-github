@@ -1,0 +1,38 @@
+name: Generar Video Animado
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar Pillow y FFmpeg
+        run: |
+          pip install pillow
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Generar cuadros animados
+        run: python scripts/generate_frames.py
+
+      - name: Compilar video MP4 con FFmpeg
+        run: |
+          FPS=$(node -e "console.log(require('./scenes.json').fps || 30)")
+          ffmpeg -y -framerate "$FPS" -i build/frames/frame_%05d.png -c:v libx264 -pix_fmt yuv420p -movflags +faststart video-final.mp4
+
+      - name: Subir video listo para descargar
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-final-mp4
+          path: video-final.mp4
