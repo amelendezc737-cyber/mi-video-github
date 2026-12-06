@@ -1,0 +1,31 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "duration": 3,
+      "badge": "ESCENA 01",
+      "title": "Tu Idea en Acción",
+      "subtitle": "Videos generados con código en GitHub",
+      "card_title": "¿Por qué funciona?",
+      "card_body": "Cada tarjeta, texto y animación se dibuja con precisión y se exporta a MP4 automáticamente."
+    },
+    {
+      "duration": 4,
+      "badge": "ESCENA 02",
+      "title": "Paso a Paso Claro",
+      "subtitle": "Sin pagar licencias ni depender de APIs",
+      "card_title": "Ventaja clave",
+      "card_body": "Cambias el texto en scenes.json, ejecutas el workflow en GitHub Actions y descargas tu video."
+    },
+    {
+      "duration": 3,
+      "badge": "ESCENA 03",
+      "title": "¡Listo para Personalizar!",
+      "subtitle": "Cuéntame tu tema y adaptamos las escenas",
+      "card_title": "Siguiente paso",
+      "card_body": "Dime qué quieres mostrar en tu video y ajustamos colores, textos, duraciones y ritmo."
+    }
+  ]
+}
